@@ -1,185 +1,358 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111315">
-<title>СВОЙ — Строительство и дорожные работы</title>
-<meta name="description" content="СВОЙ — асфальтирование, благоустройство территорий, строительство и дорожные работы.">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:#111315;color:#fff;line-height:1.6}
-a{text-decoration:none;color:inherit}
-.container{width:90%;max-width:1200px;margin:auto}
-header{height:82px;display:flex;align-items:center;border-bottom:1px solid #303236;background:#111315}
-.nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:30px;font-weight:900;letter-spacing:4px}
-.logo span{color:#e7ad42}
-nav{display:flex;gap:28px;color:#ddd;font-size:14px}
-nav a:hover{color:#e7ad42}
-.hero{min-height:590px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(10,12,14,.95),rgba(10,12,14,.55)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=85') center/cover}
-.hero-content{max-width:760px;padding:90px 0}
-.tag{color:#e7ad42;font-weight:bold;letter-spacing:3px;font-size:13px;text-transform:uppercase}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.08;margin:22px 0}
-h1 span{color:#e7ad42}
-.hero p{font-size:19px;color:#ddd;max-width:570px}
-.btn{display:inline-block;padding:15px 27px;background:#e7ad42;color:#171717;font-weight:bold;border-radius:3px;margin-top:30px;transition:.2s}
-.btn:hover{background:#ffc65c;transform:translateY(-2px)}
-section{padding:85px 0}
-.section-title{font-size:38px;margin-bottom:12px}
-.section-sub{color:#aaa;margin-bottom:40px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.service{background:#1b1e21;border:1px solid #303236;overflow:hidden}
-.service img{width:100%;height:220px;object-fit:cover;display:block}
-.service-content{padding:25px}
-.service h3{font-size:22px;margin-bottom:10px}
-.service p{color:#aaa;font-size:15px}
-.about{background:#191c1f}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about img{width:100%;height:380px;object-fit:cover}
-.about p{color:#bbb;margin-top:18px}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
-.feature{border-left:3px solid #e7ad42;padding-left:14px;font-weight:bold}
-.cta{background:#e7ad42;color:#171717;text-align:center;padding:65px 20px}
-.cta h2{font-size:36px;margin-bottom:10px}
-.cta p{font-size:17px}
-.cta .btn{background:#171717;color:white}
-.contacts{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.contact-item{padding:17px 0;border-bottom:1px solid #35383b}
-.contact-item small{display:block;color:#999;margin-bottom:5px}
-.contact-item a{font-size:19px;font-weight:bold}
-.contact-item a:hover{color:#e7ad42}
-footer{padding:28px 0;border-top:1px solid #303236;color:#888;font-size:13px}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:750px){
-nav{display:none}
-.hero{min-height:530px}
-.services{grid-template-columns:1fr}
-.about-grid,.contacts{grid-template-columns:1fr}
-.about img{height:260px}
-section{padding:65px 0}
-.section-title{font-size:31px}
-.features{grid-template-columns:1fr}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="СВОЙ — асфальтирование, благоустройство и строительство. Надёжный подход к каждому объекту.">
+  <title>СВОЙ — строительная компания</title>
+  <style>
+    :root {
+      --bg: #101214;
+      --panel: #191d20;
+      --gold: #d6ad61;
+      --white: #f5f4f0;
+      --muted: #a7aaad;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 90%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(16,18,20,.96);
+      border-bottom: 1px solid #303438;
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+    .logo {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+    .logo small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 3px;
+      font-weight: 500;
+      margin-top: -7px;
+    }
+    .menu { display: flex; gap: 27px; color: #ddd; font-size: 14px; }
+    .menu a:hover { color: var(--gold); }
+    .nav-phone { color: var(--gold); font-weight: bold; font-size: 14px; }
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(9,11,12,.94), rgba(9,11,12,.65) 52%, rgba(9,11,12,.18)),
+        url("https://images.unsplash.com/photo-1784454936344-e310462059b8?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
+    }
+    .hero-content { max-width: 720px; padding: 100px 0; }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(44px, 7vw, 78px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+    h1 span { color: var(--gold); }
+    .hero p { color: #d2d2d0; font-size: 19px; max-width: 560px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 35px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 25px;
+      border: 1px solid var(--gold);
+      font-weight: bold;
+      transition: .2s;
+    }
+    .btn.primary { background: var(--gold); color: #171717; }
+    .btn:hover { transform: translateY(-2px); background: #e5c27e; color: #111; }
+
+    section { padding: 90px 0; }
+    .section-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin-bottom: 18px; }
+    .section-intro { color: var(--muted); max-width: 650px; margin-bottom: 42px; }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service {
+      background: var(--panel);
+      border: 1px solid #2b3034;
+      overflow: hidden;
+      transition: .25s;
+    }
+    .service:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .service img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      display: block;
+    }
+    .service-body { padding: 25px; }
+    .service h3 { font-size: 23px; margin-bottom: 12px; }
+    .service p { color: var(--muted); font-size: 15px; }
+
+    .about {
+      background: #171a1d;
+      border-top: 1px solid #292e32;
+      border-bottom: 1px solid #292e32;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+    .about-text p { color: var(--muted); margin-top: 16px; }
+    .gold-line { width: 65px; height: 3px; background: var(--gold); margin: 25px 0; }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 35px;
+    }
+    .principle {
+      border-left: 2px solid var(--gold);
+      padding: 12px 18px;
+      background: var(--panel);
+    }
+    .principle strong { display: block; font-size: 18px; margin-bottom: 5px; }
+    .principle span { color: var(--muted); font-size: 14px; }
+
+    .contact-section { background: #171a1d; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+    .contact-info { display: grid; gap: 22px; }
+    .contact-item { border-bottom: 1px solid #34393d; padding-bottom: 17px; }
+    .contact-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+    .contact-item a { font-size: 20px; font-weight: bold; }
+    .contact-item a:hover { color: var(--gold); }
+    .contact-note { color: var(--muted); margin-top: 25px; }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid #303438;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-logo { color: var(--gold); font-weight: 900; letter-spacing: 2px; }
+
+    @media (max-width: 800px) {
+      .menu { display: none; }
+      .nav { min-height: 70px; }
+      .nav-phone { font-size: 12px; }
+      .hero { min-height: 570px; }
+      .services, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .principles { grid-template-columns: 1fr; }
+      section { padding: 65px 0; }
+      .about-grid { gap: 30px; }
+      .about-image { height: 280px; }
+    }
+  </style>
 </head>
 <body>
 
 <header>
-<div class="container nav">
-<a href="#" class="logo">СВО<span>Й</span></a>
-<nav>
-<a href="#services">Услуги</a>
-<a href="#about">О компании</a>
-<a href="#contacts">Контакты</a>
-</nav>
-</div>
+  <div class="container nav">
+    <a class="logo" href="#home">СВОЙ<small>СТРОИТЕЛЬНАЯ КОМПАНИЯ</small></a>
+    <nav class="menu">
+      <a href="#services">Услуги</a>
+      <a href="#about">О компании</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="nav-phone" href="tel:+79001000456">+7 900 100-04-56</a>
+  </div>
 </header>
 
 <main>
-<div class="hero">
-<div class="container">
-<div class="hero-content">
-<div class="tag">Строительство • Дороги • Благоустройство</div>
-<h1>СТРОИМ<br><span>НА СОВЕСТЬ.</span></h1>
-<p>СВОЙ — строительная компания полного цикла. Асфальтирование, благоустройство и строительство.</p>
-<a class="btn" href="#contacts">Обсудить проект →</a>
-</div>
-</div>
-</div>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Асфальтирование · Благоустройство · Строительство</div>
+        <h1>СВОЙ —<br><span>нас считают.</span></h1>
+        <p>Создаём дороги, благоустраиваем территории и выполняем строительные работы. Ответственный подход к каждому объекту.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#contacts">Связаться с нами</a>
+          <a class="btn" href="#services">Наши направления</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="services">
-<div class="container">
-<div class="tag">Что мы делаем</div>
-<h2 class="section-title">Наши направления</h2>
-<p class="section-sub">Комплексные решения для строительства и благоустройства.</p>
+  <section id="services">
+    <div class="container">
+      <div class="section-label">Наши направления</div>
+      <h2>Что мы делаем</h2>
+      <p class="section-intro">Комплексный подход к строительным и дорожным задачам — от подготовки территории до выполнения основных работ.</p>
 
-<div class="services">
-<div class="service">
-<img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" alt="Строительные работы">
-<div class="service-content">
-<h3>Строительство</h3>
-<p>Строительные и общестроительные работы, реализация проектов различной сложности.</p>
-</div>
-</div>
-<div class="service">
-<img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80" alt="Дорога">
-<div class="service-content">
-<h3>Асфальтирование</h3>
-<p>Устройство дорожных покрытий, подготовка оснований и дорожные работы.</p>
-</div>
-</div>
-<div class="service">
-<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Благоустройство">
-<div class="service-content">
-<h3>Благоустройство</h3>
-<p>Комплексное благоустройство территорий, площадок и прилегающих участков.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
+      <div class="services">
+        <article class="service">
+          <img
+            src="https://images.unsplash.com/photo-1784454936344-e310462059b8?auto=format&fit=crop&w=1000&q=85"
+            alt="Асфальтоукладчик и дорожные катки укладывают асфальт">
+          <div class="service-body">
+            <h3>Асфальтирование</h3>
+            <p>Устройство и ремонт асфальтового покрытия, дорожные и подготовительные работы, благоустройство проездов и площадок.</p>
+          </div>
+        </article>
 
-<section class="about" id="about">
-<div class="container about-grid">
-<div>
-<div class="tag">О компании</div>
-<h2 class="section-title">СВОЙ — нас считают.</h2>
-<p>Мы объединяем строительные направления, чтобы выполнять работы комплексно и ответственно. Для нас важны качество, надёжность и результат.</p>
-<div class="features">
-<div class="feature">Ответственный подход</div>
-<div class="feature">Комплексные работы</div>
-<div class="feature">Внимание к качеству</div>
-<div class="feature">Надёжность в работе</div>
-</div>
-</div>
-<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85" alt="Строительная площадка">
-</div>
-</section>
+        <article class="service">
+          <img
+            src="https://images.unsplash.com/photo-1755322923288-dfe1b442f543?auto=format&fit=crop&w=1000&q=85"
+            alt="Благоустроенная дорожка в зелёном парке">
+          <div class="service-body">
+            <h3>Благоустройство</h3>
+            <p>Устройство пешеходных дорожек и площадок, работы с покрытиями, подготовка оснований и оформление территорий.</p>
+          </div>
+        </article>
 
-<div class="cta">
-<h2>Есть проект? Давайте обсудим.</h2>
-<p>Свяжитесь с нами для обсуждения вашего объекта.</p>
-<a class="btn" href="tel:+79001000456">Позвонить нам</a>
-</div>
+        <article class="service">
+          <img
+            src="https://images.unsplash.com/photo-1751054619908-65d27a503ce8?auto=format&fit=crop&w=1000&q=85"
+            alt="Экскаватор загружает самосвал на строительной площадке">
+          <div class="service-body">
+            <h3>Строительство</h3>
+            <p>Земляные и общестроительные работы, подготовка строительных площадок, работа с техникой и материалами.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section id="contacts">
-<div class="container">
-<div class="tag">Связаться с нами</div>
-<h2 class="section-title">Контакты</h2>
-<p class="section-sub">Мы открыты к сотрудничеству.</p>
-<div class="contacts">
-<div>
-<div class="contact-item">
-<small>Телефон</small>
-<a href="tel:+79001000456">+7-900-1000-456</a>
-</div>
-<div class="contact-item">
-<small>Электронная почта</small>
-<a href="mailto:svoi-stroy@mail.ru">svoi-stroy@mail.ru</a>
-</div>
-</div>
-<div>
-<div class="contact-item">
-<small>WhatsApp</small>
-<a href="https://wa.me/79001000456" target="_blank">Написать в WhatsApp →</a>
-</div>
-<div class="contact-item">
-<small>Telegram</small>
-<a href="https://t.me/+79001000456" target="_blank">Написать в Telegram →</a>
-</div>
-</div>
-</div>
-</div>
-</section>
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div>
+        <img class="about-image"
+          src="https://images.unsplash.com/photo-1751054619908-65d27a503ce8?auto=format&fit=crop&w=1200&q=85"
+          alt="Строительная техника на рабочем объекте">
+      </div>
+      <div class="about-text">
+        <div class="section-label">О компании</div>
+        <h2>СВОЙ — надёжный подход к делу</h2>
+        <div class="gold-line"></div>
+        <p>Мы работаем в сфере асфальтирования, благоустройства и строительства.</p>
+        <p>Для нас важны организация работ, внимание к деталям и ответственный подход на каждом этапе.</p>
+        <p>Наша задача — выполнять работу качественно и выстраивать долгосрочное сотрудничество с заказчиками.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-label">Наш подход</div>
+      <h2>Основа нашей работы</h2>
+      <div class="principles">
+        <div class="principle">
+          <strong>Ответственность</strong>
+          <span>Внимание к задачам и договорённостям.</span>
+        </div>
+        <div class="principle">
+          <strong>Организация</strong>
+          <span>Продуманный подход к рабочему процессу.</span>
+        </div>
+        <div class="principle">
+          <strong>Результат</strong>
+          <span>Ориентация на качество выполненных работ.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contacts">
+    <div class="container contact-grid">
+      <div>
+        <div class="section-label">Связаться с нами</div>
+        <h2>Обсудим ваш объект</h2>
+        <p class="section-intro">Позвоните нам или напишите — обсудим задачу и возможное сотрудничество.</p>
+        <div class="buttons">
+          <a class="btn primary" href="https://wa.me/79001000456">Написать в WhatsApp</a>
+          <a class="btn" href="https://t.me/share/url?url=https%3A%2F%2Fsvoi-stroy.ru&text=Здравствуйте%2C%20хочу%20обсудить%20проект">Telegram</a>
+        </div>
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <span>Телефон 1</span>
+          <a href="tel:+79001000456">+7-900-1000-456</a>
+        </div>
+        <div class="contact-item">
+          <span>Телефон 2</span>
+          <a href="tel:+79960444456">+7-996-044-44-56</a>
+        </div>
+        <div class="contact-item">
+          <span>Электронная почта</span>
+          <a href="mailto:svoi-stroy@mail.ru">svoi-stroy@mail.ru</a>
+        </div>
+        <p class="contact-note">Будем рады обсудить сотрудничество и ваши строительные задачи.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-<div class="container footer-row">
-<div><strong>СВОЙ</strong> — Строительная компания</div>
-<div>© 2026 СВОЙ. Все права защищены.</div>
-</div>
+  <div class="container footer-row">
+    <div class="footer-logo">СВОЙ</div>
+    <div>Асфальтирование · Благоустройство · Строительство</div>
+    <div>© 2026 СВОЙ. Все права защищены.</div>
+  </div>
 </footer>
 
 </body>
